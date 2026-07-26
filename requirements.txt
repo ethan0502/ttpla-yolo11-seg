@@ -1,0 +1,9 @@
+# Training / export environment
+ultralytics>=8.3,<8.4
+onnx
+onnxsim
+onnxruntime          # CPU EP; on Jetson install NVIDIA's aarch64 onnxruntime-gpu wheel instead
+opencv-python
+pytest
+
+# Deployment on Jetson only needs: numpy, opencv-python, onnxruntime(-gpu)

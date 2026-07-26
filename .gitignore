@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+~$*
+*.bak*
+
+# raw/derived datasets and training run outputs are not checked in
+datasets/
+runs/
+*.onnx
+*.pt
