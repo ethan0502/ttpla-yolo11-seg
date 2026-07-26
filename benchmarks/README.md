@@ -72,18 +72,7 @@ Each variant below changes exactly one factor relative to the `yolo11s`
 default-hyperparameter baseline, so the tree isolates which single change
 actually helped:
 
-```mermaid
-flowchart TD
-    B["yolo11s baseline<br/>default hyperparameters<br/>74.40 / 59.46"]
-    B --> D1["capacity: yolo11m<br/>73.98 / 59.01<br/>overfits: val strong, test weak"]:::bad
-    B --> D2["augmentation: baseline_plus<br/>73.20 / 57.72<br/>no gain"]:::bad
-    B --> D3["augmentation + epochs: aug_up<br/>74.08 / 58.21<br/>no gain"]:::bad
-    B --> D4["resolution: 1600px<br/>72.57 / 55.53<br/>worse than 1280px"]:::bad
-    B --> D5["supervision: segmentation (seg)<br/>76.59 / 62.84<br/>+2.2 / +3.4pp, biggest gain on Line"]:::good
-    D5 --> DEP["640px deployment fine-tune<br/>74.24 / 60.37"]:::good
-    classDef good fill:#c6f6d5,stroke:#22863a,color:#000
-    classDef bad fill:#fed7d7,stroke:#c53030,color:#000
-```
+![ablation tree](assets/ablation_tree.svg)
 
 Per-class comparison against this project's own earlier detection-only
 baseline (not the literature baseline):

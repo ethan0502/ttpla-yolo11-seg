@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="1000" height="330" fill="#fafafa"/>
+  <defs>
+    <marker id="arrow4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#718096"/>
+    </marker>
+  </defs>
+  <text x="500" y="20" text-anchor="middle" font-size="13" fill="#4a5568">Each branch changes exactly one factor relative to the yolo11s default-hyperparameter baseline — mAP50 / mAP50-95</text>
+
+  <!-- root -->
+  <rect x="400" y="32" width="200" height="52" rx="6" fill="#fff" stroke="#4a5568" stroke-width="1.5"/>
+  <text x="500" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2d3748">yolo11s baseline</text>
+  <text x="500" y="65" text-anchor="middle" font-size="9" fill="#718096">default hyperparameters</text>
+  <text x="500" y="78" text-anchor="middle" font-size="9.5" fill="#2d3748">74.40 / 59.46</text>
+
+  <!-- bus line -->
+  <line x1="500" y1="84" x2="500" y2="105" stroke="#a0aec0" stroke-width="1.3"/>
+  <line x1="110" y1="105" x2="890" y2="105" stroke="#a0aec0" stroke-width="1.3"/>
+  <g stroke="#a0aec0" stroke-width="1.3" marker-end="url(#arrow4)">
+    <line x1="110" y1="105" x2="110" y2="128"/>
+    <line x1="305" y1="105" x2="305" y2="128"/>
+    <line x1="500" y1="105" x2="500" y2="128"/>
+    <line x1="695" y1="105" x2="695" y2="128"/>
+    <line x1="890" y1="105" x2="890" y2="128"/>
+  </g>
+
+  <!-- 5 children -->
+  <rect x="20" y="130" width="180" height="72" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.3"/>
+  <text x="110" y="150" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c53030">capacity: yolo11m</text>
+  <text x="110" y="165" text-anchor="middle" font-size="9.5" fill="#742a2a">73.98 / 59.01</text>
+  <text x="110" y="180" text-anchor="middle" font-size="8.5" fill="#742a2a">overfits: val strong,</text>
+  <text x="110" y="192" text-anchor="middle" font-size="8.5" fill="#742a2a">test weak</text>
+
+  <rect x="215" y="130" width="180" height="72" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.3"/>
+  <text x="305" y="150" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c53030">augmentation:</text>
+  <text x="305" y="163" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c53030">baseline_plus</text>
+  <text x="305" y="180" text-anchor="middle" font-size="9.5" fill="#742a2a">73.20 / 57.72</text>
+  <text x="305" y="194" text-anchor="middle" font-size="8.5" fill="#742a2a">no gain</text>
+
+  <rect x="410" y="130" width="180" height="72" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.3"/>
+  <text x="500" y="150" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c53030">augmentation + epochs:</text>
+  <text x="500" y="163" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c53030">aug_up</text>
+  <text x="500" y="180" text-anchor="middle" font-size="9.5" fill="#742a2a">74.08 / 58.21</text>
+  <text x="500" y="194" text-anchor="middle" font-size="8.5" fill="#742a2a">no gain</text>
+
+  <rect x="605" y="130" width="180" height="72" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.3"/>
+  <text x="695" y="150" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c53030">resolution: 1600px</text>
+  <text x="695" y="165" text-anchor="middle" font-size="9.5" fill="#742a2a">72.57 / 55.53</text>
+  <text x="695" y="182" text-anchor="middle" font-size="8.5" fill="#742a2a">worse than 1280px</text>
+
+  <rect x="800" y="130" width="180" height="72" rx="6" fill="#c6f6d5" stroke="#22863a" stroke-width="1.6"/>
+  <text x="890" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#22863a">supervision: segmentation</text>
+  <text x="890" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="#22863a">(seg) ★</text>
+  <text x="890" y="180" text-anchor="middle" font-size="9.5" font-weight="700" fill="#22863a">76.59 / 62.84</text>
+  <text x="890" y="194" text-anchor="middle" font-size="8.5" fill="#22863a">+2.2 / +3.4pp, biggest gain on Line</text>
+
+  <!-- seg -> ft640 -->
+  <line x1="890" y1="202" x2="890" y2="228" stroke="#22863a" stroke-width="1.5" marker-end="url(#arrow4)"/>
+  <rect x="770" y="230" width="240" height="60" rx="6" fill="#c6f6d5" stroke="#22863a" stroke-width="1.6"/>
+  <text x="890" y="252" text-anchor="middle" font-size="9.5" font-weight="700" fill="#22863a">640px deployment fine-tune</text>
+  <text x="890" y="268" text-anchor="middle" font-size="9.5" fill="#22863a">74.24 / 60.37</text>
+  <text x="890" y="282" text-anchor="middle" font-size="8.5" fill="#22863a">~full accuracy, much faster</text>
+</svg>

@@ -34,44 +34,11 @@ risk assessment. Full writeup, ablations, and per-class numbers in
 
 ### End-to-end: data → train → export → deploy
 
-```mermaid
-flowchart LR
-    subgraph DATA["Data"]
-        RAW["TTPLA raw images<br/>polygon annotations"] --> PREP{"prepare_ttpla.py --seg"}
-        PREP --> SEG[("segmentation dataset<br/>Line + Tower masks")]
-        SEG --> AUG["augment_tower.py<br/>Tower minority-class augmentation"]
-    end
-    subgraph TRAIN["Train (Ultralytics YOLO11s-seg)"]
-        AUG --> T1["train.py<br/>1280px · 300 epochs"]
-        T1 --> T2["train.py<br/>640px fine-tune · 150 epochs"]
-    end
-    T1 --> EVAL{"eval on official<br/>220-image test set"}
-    T2 --> EVAL
-    EVAL --> WIN["yolo11s_seg<br/>mAP50 76.6% / mAP50-95 62.8%"]
-    T2 --> ONNX[("export_onnx.py<br/>best.onnx @ 640px")]
-    ONNX --> DEPLOY["Jetson Orin Nano Super<br/>ONNX Runtime"]
-    classDef win fill:#c6f6d5,stroke:#22863a,color:#000
-    class WIN,ONNX,DEPLOY win
-```
+![data to train to export to deploy pipeline](assets/pipeline.svg)
 
 ### Deployment: two ways to consume the same segmentation ONNX
 
-```mermaid
-flowchart TD
-    CAM["camera / video file / RTSP"] --> PRE["letterbox resize to 640x640"]
-    PRE --> ORT["seg ONNX<br/>onnxruntime"]
-    ORT --> O1["detection head output<br/>1x38x8400<br/>4 box + 2 class + 32 mask coeffs"]
-    ORT --> O2["mask prototype output<br/>1x32x160x160"]
-    O1 --> DEC["decode boxes + NMS"]
-    DEC -->|"box-only<br/>(drone_obstacle_avoidance_seg_boxonly.py)"| RB["box area ratio / center<br/>-&gt; risk level"]
-    DEC --> MASK["mask coeffs x prototypes<br/>-&gt; sigmoid -&gt; crop to frame"]
-    O2 --> MASK
-    MASK -->|"box + mask<br/>(drone_obstacle_avoidance_seg.py)"| RM["true mask pixel area / centroid<br/>-&gt; risk level"]
-    RB --> RISK{"SAFE / WARNING / DANGER<br/>worst case wins per frame"}
-    RM --> RISK
-    classDef hl fill:#bee3f8,stroke:#2b6cb0,color:#000
-    class RM hl
-```
+![deployment consumption paths](assets/deployment_paths.svg)
 
 For a thin power line, the bounding-box area can overstate true pixel
 coverage by 3-4x (compare `demo/out_boxonly.mp4` vs `demo/out_fullmask.mp4`)
@@ -90,27 +57,7 @@ prototype module, so a seg checkpoint can be deployed box-only at
 effectively the same cost as a plain detector, or with masks enabled when
 you need true-pixel risk assessment.
 
-```mermaid
-flowchart TD
-    IN["input 640x640x3"] --> BB
-    subgraph BB["Backbone (YOLO11)"]
-        direction LR
-        S["conv stem"] --> C1["C3k2 · P2/P3"] --> C2["C3k2 · P4"] --> C3["C3k2 + SPPF · P5"] --> ATT["C2PSA attention"]
-    end
-    ATT --> NECK
-    subgraph NECK["Neck (PAN-FPN)"]
-        direction LR
-        TD["top-down fusion"] --> BU["bottom-up fusion"] --> F["multi-scale features<br/>P3 / P4 / P5"]
-    end
-    F --> DH["detection head<br/>box regression + classification"]
-    F --> SH["segmentation head<br/>32 mask coefficients per object"]
-    F --> PROTO["proto module<br/>32 prototype masks · 160x160"]
-    DH --> OUT1["detection output<br/>1x38x8400"]
-    SH --> OUT1
-    PROTO --> OUT2["prototype output<br/>1x32x160x160"]
-    classDef seg fill:#bee3f8,stroke:#2b6cb0,color:#000
-    class SH,PROTO,OUT2 seg
-```
+![YOLO11s-seg architecture](assets/architecture.svg)
 
 ## Demo
 
