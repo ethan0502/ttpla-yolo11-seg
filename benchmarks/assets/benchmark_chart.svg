@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" fill="#fafafa"/>
+  <text x="450" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1a202c">TTPLA official 220-image test set — vs. literature baseline</text>
+  <text x="450" y="54" text-anchor="middle" font-size="12.5" fill="#4a5568">Same held-out test set, same 2-class (Line/Tower) remap, both metrics %</text>
+
+  <!-- legend -->
+  <rect x="600" y="70" width="14" height="14" fill="#2b6cb0"/>
+  <text x="620" y="81" font-size="12.5" fill="#2d3748">mAP50</text>
+  <rect x="700" y="70" width="14" height="14" fill="#68a3c9"/>
+  <text x="720" y="81" font-size="12.5" fill="#2d3748">mAP50-95</text>
+
+  <!-- axis: plot area x=260..860 maps to 0%..100% (6px per %) -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="260" y1="100" x2="260" y2="360"/>
+    <line x1="380" y1="100" x2="380" y2="360"/>
+    <line x1="500" y1="100" x2="500" y2="360"/>
+    <line x1="620" y1="100" x2="620" y2="360"/>
+    <line x1="740" y1="100" x2="740" y2="360"/>
+    <line x1="860" y1="100" x2="860" y2="360"/>
+  </g>
+  <g font-size="11" fill="#a0aec0" text-anchor="middle">
+    <text x="260" y="375">0%</text>
+    <text x="380" y="375">20%</text>
+    <text x="500" y="375">40%</text>
+    <text x="620" y="375">60%</text>
+    <text x="740" y="375">80%</text>
+    <text x="860" y="375">100%</text>
+  </g>
+
+  <!-- Row 1: TTPLA paper baseline (YOLACT) -->
+  <text x="244" y="122" text-anchor="end" font-size="13.5" fill="#4a5568">TTPLA baseline</text>
+  <text x="244" y="137" text-anchor="end" font-size="11" fill="#a0aec0">YOLACT ResNet-101, 2020</text>
+  <rect x="260" y="108" width="259.1" height="16" fill="#2b6cb0"/>
+  <text x="525" y="121" font-size="12.5" fill="#2d3748" font-weight="600">43.19</text>
+  <rect x="260" y="126" width="137.8" height="16" fill="#68a3c9"/>
+  <text x="403" y="139" font-size="12.5" fill="#2d3748" font-weight="600">22.96</text>
+
+  <!-- Row 2: yolo11s_seg champion -->
+  <text x="244" y="202" text-anchor="end" font-size="13.5" font-weight="700" fill="#22863a">yolo11s_seg ★</text>
+  <text x="244" y="217" text-anchor="end" font-size="11" fill="#a0aec0">this repo, 1280px</text>
+  <rect x="260" y="188" width="459.5" height="16" fill="#2b6cb0"/>
+  <text x="725" y="201" font-size="12.5" font-weight="700" fill="#22863a">76.59</text>
+  <rect x="260" y="206" width="377.0" height="16" fill="#68a3c9"/>
+  <text x="643" y="219" font-size="12.5" font-weight="700" fill="#22863a">62.84</text>
+
+  <!-- Row 3: yolo11s_seg_ft640 -->
+  <text x="244" y="282" text-anchor="end" font-size="13.5" fill="#4a5568">yolo11s_seg_ft640</text>
+  <text x="244" y="297" text-anchor="end" font-size="11" fill="#a0aec0">640px deploy fine-tune</text>
+  <rect x="260" y="268" width="445.4" height="16" fill="#2b6cb0"/>
+  <text x="711" y="281" font-size="12.5" fill="#2d3748" font-weight="600">74.24</text>
+  <rect x="260" y="286" width="362.2" height="16" fill="#68a3c9"/>
+  <text x="628" y="299" font-size="12.5" fill="#2d3748" font-weight="600">60.37</text>
+
+  <text x="260" y="400" font-size="13" fill="#22863a" font-weight="700">+33.4pp mAP50 / +39.9pp mAP50-95 over the paper's own baseline (yolo11s_seg vs. TTPLA baseline)</text>
+</svg>
