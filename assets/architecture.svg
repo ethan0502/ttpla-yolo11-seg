@@ -52,7 +52,7 @@
   <text x="687" y="264" text-anchor="middle" font-size="9" fill="#2d3748">multi-scale features</text>
   <text x="687" y="276" text-anchor="middle" font-size="8.5" fill="#718096">P3 / P4 / P5</text>
   <line x1="662" y1="196" x2="680" y2="196" stroke="#a0aec0" stroke-width="1.3" marker-end="url(#arrow3)"/>
-  <path d="M734,217 L734,266 L762,266" fill="none" stroke="#a0aec0" stroke-width="1.3" marker-end="url(#arrow3)"/>
+  <line x1="734" y1="217" x2="734" y2="243" stroke="#a0aec0" stroke-width="1.3" marker-end="url(#arrow3)"/>
 
   <line x1="140" y1="195" x2="173" y2="195" stroke="#718096" stroke-width="1.5" marker-end="url(#arrow3)"/>
   <line x1="422" y1="266" x2="543" y2="266" stroke="#718096" stroke-width="1.5" marker-end="url(#arrow3)"/>
