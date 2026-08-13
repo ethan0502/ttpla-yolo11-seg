@@ -1,8 +1,9 @@
 # TTPLA YOLO11-seg — power line & utility tower detection for drone obstacle avoidance
 
-**Timeline.** Trained and evaluated privately in July 2026 during a
-drone-vision internship; published here on 26 July 2026, so the commit
-history starts at release. The underlying evidence — training curves,
+**Timeline.** An independent side project, motivated by problems
+encountered during a drone-vision internship rather than produced as part
+of it. Trained and evaluated privately in July 2026 and published here on
+26 July 2026, so the commit history starts at release. The underlying evidence — training curves,
 `args.yaml`, per-class results, and ablations — is in
 [`benchmarks/`](benchmarks/).
 
