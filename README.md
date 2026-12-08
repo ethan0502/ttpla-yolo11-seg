@@ -1,12 +1,5 @@
 # TTPLA YOLO11-seg — power line & utility tower detection for drone obstacle avoidance
 
-**Timeline.** The pipeline here grew out of a YOLOv8 detector built
-during a drone-vision internship in July 2026; the YOLO11-seg model and
-every result reported below were trained and evaluated afterwards on my
-own hardware. Published 26 July 2026, so the commit history starts at
-release — the underlying evidence (training curves, `args.yaml`,
-per-class results, and ablations) is in [`benchmarks/`](benchmarks/).
-
 A YOLO11s segmentation model for detecting power lines (`Line`) and
 transmission towers (`Tower`) from a low-altitude drone's forward camera,
 plus the full training pipeline and a Jetson-ready ONNX deployment script
