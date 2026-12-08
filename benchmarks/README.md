@@ -2,14 +2,16 @@
 
 All numbers below are measured on **TTPLA's official 220-image held-out test
 set** (never used in training or model selection), 2-class remap
-(`Line`, `Tower`), same evaluation protocol throughout — so the rows are
-directly comparable to each other and to the literature baseline.
+(`Line`, `Tower`), same evaluation protocol throughout, so this project's rows
+are directly comparable to each other. The literature baseline below is listed
+for reference only (see the note under its table).
 
 ## vs. published literature baseline
 
-This is the headline comparison: our model against the baseline reported in
-the TTPLA dataset's own paper, on the same dataset and the same official
-test split.
+For reference: the baseline reported in the TTPLA dataset's own paper, on the
+same dataset and the same official test split, but under the paper's original
+class setup (separate tower classes), which differs from this project's
+2-class remap.
 
 | Model | mAP50 | mAP50-95 |
 |---|---|---|
@@ -19,10 +21,10 @@ test split.
 
 ![benchmark comparison chart](assets/benchmark_chart.svg)
 
-→ **+33.4pp mAP50 / +39.9pp mAP50-95** over the paper's own baseline, on an
-identical test protocol. This gap is expected to reflect five years of
-architecture/training-recipe progress (2020 YOLACT → 2024 YOLO11 with
-segmentation supervision), not a like-for-like ablation of one change.
+Because the class setups differ, the two sets of numbers are not directly
+comparable, and the gap should not be read as a like-for-like improvement.
+Much of it is expected to reflect five years of architecture/training-recipe
+progress (2020 YOLACT → 2024 YOLO11 with segmentation supervision).
 
 Per-class breakdown for the champion model (no equivalent per-class numbers
 are reported in the original TTPLA paper, so this row has no baseline
