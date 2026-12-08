@@ -7,9 +7,9 @@ with SAFE / WARNING / DANGER risk assessment.
 
 Trained and evaluated on [TTPLA](https://github.com/R3ab/ttpla_dataset)
 (Abdelfattah et al., ACCV 2020). On TTPLA's official 220-image held-out test
-set, this model beats the dataset paper's own baseline by **+33.4pp mAP50 /
-+39.9pp mAP50-95** — see [`benchmarks/`](benchmarks/) for the full,
-protocol-matched comparison.
+set (2-class `Line`/`Tower` setup), it reaches **76.6% mAP50 / 62.8% mAP50-95**.
+See [`benchmarks/`](benchmarks/) for the full results and a reference
+comparison with the dataset paper's baseline.
 
 | Model | mAP50 | mAP50-95 |
 |---|---|---|
